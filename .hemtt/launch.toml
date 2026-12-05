@@ -46,3 +46,25 @@ workshop = [
 ]
 dlc = ["ws","rf", "vn"]
 mission = "testMissionOPTRE.Altis"
+
+[CUPModifications]
+workshop = [
+	"623475643", # 3den Enhanced
+	"463939057", # ace
+	"3640984328", # Archie, Winter
+	"450814997", # CBA_A3
+	"583496184", # CUP Terrains - Core
+	"497661914", # CUP Units
+	"541888371", # CUP Vehicles
+	"497660133", # CUP Weapons
+	"1779063631", # Zeus Enhanced
+	"3499977893", # Advanced Developer Tools
+]
+parameters = [
+    "-noPause",
+    "-noPauseAudio",
+	"-debug",
+	"-showScriptErrors",
+]
+dlc = []
+mission = "testMissionRF.Altis"
