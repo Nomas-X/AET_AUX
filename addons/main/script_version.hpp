@@ -1,7 +1,7 @@
 #define MAJOR 3
 #define MINOR 4
-#define PATCH 0
-#define BUILD 934
+#define PATCH 1
+#define BUILD 935
 
 // #define VERSION MACROS
 #define VERSION MAJOR.MINOR
