@@ -1,5 +1,5 @@
 #include "\z\ace\addons\arsenal\script_component.hpp"
-#include "\a3\ui_f\hpp\defineResincl.inc"
+#include "\A3\ui_f\hpp\defineResincl.inc"
 #include "\z\ace\addons\arsenal\defines.hpp"
 
 
