@@ -49,9 +49,9 @@ _allTargets = _allTargets select {!isNull _x};
 private _target = _allTargets#0;
 
 //select bomb type
-private ["_pylon", "_bomb", "_flyHight", "_engagementDist"];
-_engagementDist = 1000;
-_flyHight = 350;
+private ["_pylon", "_bomb"];
+private _engagementDist = 1000;
+private _flyHight = 350;
 switch (toLower _bombType) do {
     case "he": {_pylon = "PylonMissile_1Rnd_Bomb_04_F"; _bomb = "Bomb_04_Plane_CAS_01_F"};
     case "cluster": {_pylon = "PylonMissile_1Rnd_BombCluster_01_F"; _bomb = "BombCluster_01_F"};

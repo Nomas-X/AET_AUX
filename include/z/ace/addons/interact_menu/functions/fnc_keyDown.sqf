@@ -15,7 +15,7 @@
  * Public: No
  */
 
-#include "\a3\ui_f\hpp\defineResincl.inc"
+#include "\A3\ui_f\hpp\defineResincl.inc"
 
 params ["_menuType"];
 
