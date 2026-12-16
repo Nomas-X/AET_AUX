@@ -1,5 +1,5 @@
 #include "\z\ace\addons\arsenal\script_component.hpp"
-#include "\a3\ui_f\hpp\defineResincl.inc"
+#include "\A3\ui_f\hpp\defineResincl.inc"
 #include "\z\ace\addons\arsenal\defines.hpp"
 
 
@@ -345,7 +345,7 @@ switch (GVAR(currentLeftPanel)) do {
                 GVAR(center) setUnitLoadout _loadout;
 
                 // Remove any items that can't fit in the container (this prevents overloading)
-				if !(AET_loadout_handler_SET_allowArsenalOverfilling) then {
+				if (!AET_loadout_handler_SET_allowArsenalOverfilling || is3DEN) then {
 	                [GVAR(center), uniformContainer GVAR(center)] call FUNC(preventOverfilling);
 				} else {
 					private _unitContainer = uniformContainer GVAR(center);
@@ -353,17 +353,8 @@ switch (GVAR(currentLeftPanel)) do {
 					private _currentLoad = loadAbs _unitContainer;
 
 					if (_currentLoad > _currentMaxLimit) then {
-						["AET_loadout_handler_EH_setMaxLoad", [_unitContainer, _currentLoad]] call CBA_fnc_serverEvent;
-						[
-							{
-								(maxLoad (_this select 0)) == (_this select 2)
-							},
-							{
-								[] call ace_arsenal_fnc_refresh;
-							},
-							[GVAR(center), _currentLoad]
-						] call CBA_fnc_waitUntilAndExecute;
-						
+						[_unitContainer, _currentLoad] remoteExec ["setMaxLoad"];
+						[] call ace_arsenal_fnc_refresh;
 					};
 				};
 
@@ -400,7 +391,7 @@ switch (GVAR(currentLeftPanel)) do {
                 GVAR(center) setUnitLoadout _loadout;
 
                 // Remove any items that can't fit in the container (this prevents overloading)
-				if !(AET_loadout_handler_SET_allowArsenalOverfilling) then {
+				if (!AET_loadout_handler_SET_allowArsenalOverfilling || is3DEN) then {
 	                [GVAR(center), vestContainer GVAR(center)] call FUNC(preventOverfilling);
 				} else {
 					private _unitContainer = vestContainer GVAR(center);
@@ -408,17 +399,8 @@ switch (GVAR(currentLeftPanel)) do {
 					private _currentLoad = loadAbs _unitContainer;
 
 					if (_currentLoad > _currentMaxLimit) then {
-						["AET_loadout_handler_EH_setMaxLoad", [_unitContainer, _currentLoad]] call CBA_fnc_serverEvent;
-						[
-							{
-								(maxLoad (_this select 0)) == (_this select 2)
-							},
-							{
-								[] call ace_arsenal_fnc_refresh;
-							},
-							[GVAR(center), _currentLoad]
-						] call CBA_fnc_waitUntilAndExecute;
-						
+						[_unitContainer, _currentLoad] remoteExec ["setMaxLoad"];
+						[] call ace_arsenal_fnc_refresh;					
 					};
 				};
 				
@@ -455,7 +437,7 @@ switch (GVAR(currentLeftPanel)) do {
                 GVAR(center) setUnitLoadout _loadout;
 
                 // Remove any items that can't fit in the container (this prevents overloading)
-				if !(AET_loadout_handler_SET_allowArsenalOverfilling) then {
+				if (!AET_loadout_handler_SET_allowArsenalOverfilling || is3DEN) then {
                 	[GVAR(center), backpackContainer GVAR(center)] call FUNC(preventOverfilling);
 				} else {
 					private _unitContainer = backpackContainer GVAR(center);
@@ -463,17 +445,8 @@ switch (GVAR(currentLeftPanel)) do {
 					private _currentLoad = loadAbs _unitContainer;
 
 					if (_currentLoad > _currentMaxLimit) then {
-						["AET_loadout_handler_EH_setMaxLoad", [_unitContainer, _currentLoad]] call CBA_fnc_serverEvent;
-						[
-							{
-								(maxLoad (_this select 0)) == (_this select 2)
-							},
-							{
-								[] call ace_arsenal_fnc_refresh;
-							},
-							[GVAR(center), _currentLoad]
-						] call CBA_fnc_waitUntilAndExecute;
-						
+						[_unitContainer, _currentLoad] remoteExec ["setMaxLoad"];
+						[] call ace_arsenal_fnc_refresh;
 					};
 				};
 

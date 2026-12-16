@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 /*
 Authors:
 	Redwan S. / Nomas
@@ -28,7 +28,10 @@ switch (_mode) do {
     case "REQUEST": {
         if !(_uid in _array) then {
             [QGVAR(EH_play), [], _player] call CBA_fnc_targetEvent;
-        };
+        } else {
+			[QGVAR(EH_done), [], _player] call CBA_fnc_targetEvent;
+            [QGVAR(EH_handleSafety), [false], _player] call CBA_fnc_targetEvent;
+		};
 
     };
     case "DONE": { _array pushBackUnique _uid; };

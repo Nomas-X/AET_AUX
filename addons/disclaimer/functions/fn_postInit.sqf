@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 
 /*
 Authors:
@@ -40,16 +40,17 @@ private _code = {
 		[QGVAR(EH_request), ["REQUEST", player]] call CBA_fnc_serverEvent; 
 		
 		if (SET(disableSafetymode) != "NO_SAFETY") then {
-			[true] call FUNC(handlesafety);
+			[true] call FUNC(handleSafety);
 		}
 	} else {
 
 		if (SET(disableSafetymode) != "DISCLAIMER_END" && { SET(disableSafetymode) != "NO_SAFETY" }) then {
 
-			[true] call FUNC(handlesafety);
+			[true] call FUNC(handleSafety);
 		};
+		
+		[QGVAR(EH_done), []] call CBA_fnc_localEvent;
 	};
-
 };
 
 if (missionNamespace getVariable ["cba_settings_ready",false]) then _code else { ["CBA_settingsInitialized",_code,[]] call CBA_fnc_addEventHandler; };

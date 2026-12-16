@@ -5,14 +5,14 @@ class EditorData
 	angleGridStep=0.2617994;
 	scaleGridStep=1;
 	autoGroupingDist=10;
-	toggles=13;
+	toggles=1037;
 	mods[]=
 	{
 		"3denEnhanced"
 	};
 	class ItemIDProvider
 	{
-		nextID=162;
+		nextID=168;
 	};
 	class MarkerIDProvider
 	{
@@ -20,10 +20,10 @@ class EditorData
 	};
 	class Camera
 	{
-		pos[]={14829.95,26.113131,16417.502};
-		dir[]={0.57413322,-0.46020833,-0.67724437};
-		up[]={0.29759967,0.88780534,-0.3510465};
-		aside[]={-0.762815,-2.5762711e-07,-0.64667821};
+		pos[]={14848.121,33.919247,16389.271};
+		dir[]={-0.28498623,-0.52420163,0.80249345};
+		up[]={-0.1754242,0.85159415,0.49397746};
+		aside[]={0.94234252,0,0.33465025};
 	};
 };
 binarizationWanted=0;
@@ -42,17 +42,20 @@ addons[]=
 	"A3_Weapons_F_Pistols_P07",
 	"ace_nightvision",
 	"ace_hearing",
-	"A3_Weapons_F_Items",
-	"ace_medical_treatment",
+	"ace_grenades",
 	"ace_attach",
 	"ace_chemlights",
-	"A3_Weapons_F_Mark",
-	"ace_reload",
-	"A3_Weapons_F_Mark_Acc",
+	"A3_Weapons_F_Items",
+	"ace_medical_treatment",
 	"A3_Modules_F_Curator_Curator",
 	"Characters_f_lxWS",
 	"vehicles_1_F_lxWS_APC_Wheeled_02",
-	"ace_grenades",
+	"A3_Characters_F_Heads",
+	"ace_goggles",
+	"weapons_f_vietnam_c",
+	"A3_Weapons_F_Mark",
+	"ace_reload",
+	"A3_Weapons_F_Mark_Acc",
 	"A3_Ui_F",
 	"A3_Air_F_Beta_Heli_Transport_01",
 	"A3_Modules_F",
@@ -63,7 +66,7 @@ class AddonsMetaData
 {
 	class List
 	{
-		items=21;
+		items=23;
 		class Item0
 		{
 			className="A3_Characters_F";
@@ -122,8 +125,8 @@ class AddonsMetaData
 		};
 		class Item8
 		{
-			className="ace_medical_treatment";
-			name="ACE3 - Medical Treatment";
+			className="ace_grenades";
+			name="ACE3 - Grenades";
 			author="ACE-Team";
 			url="https://ace3.acemod.org/";
 		};
@@ -143,68 +146,82 @@ class AddonsMetaData
 		};
 		class Item11
 		{
-			className="A3_Weapons_F_Mark";
-			name="Arma 3 Marksmen - Weapons and Accessories";
-			author="Bohemia Interactive";
-			url="https://www.arma3.com";
-		};
-		class Item12
-		{
-			className="ace_reload";
-			name="ACE3 - Reload";
+			className="ace_medical_treatment";
+			name="ACE3 - Medical Treatment";
 			author="ACE-Team";
 			url="https://ace3.acemod.org/";
 		};
-		class Item13
+		class Item12
 		{
 			className="A3_Modules_F_Curator";
 			name="Arma 3 Zeus Update - Scripted Modules";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item14
+		class Item13
 		{
 			className="Characters_f_lxWS";
 			name="Arma 3 Creator DLC: Western Sahara - Characters and Clothing";
 			author="Rotators Collective";
 			url="https://sahara.rotators.net/";
 		};
-		class Item15
+		class Item14
 		{
 			className="Vehicles_F_lxWS";
 			name="Arma 3 Creator DLC: Western Sahara - Vehicles";
 			author="Rotators Collective";
 			url="https://sahara.rotators.net/";
 		};
-		class Item16
+		class Item15
 		{
-			className="ace_grenades";
-			name="ACE3 - Grenades";
+			className="ace_goggles";
+			name="ACE3 - Goggles";
 			author="ACE-Team";
 			url="https://ace3.acemod.org/";
 		};
+		class Item16
+		{
+			className="weapons_f_vietnam_c";
+			name="weapons_f_vietnam_c";
+			author="Savage Game Design";
+			url="https://www.arma3.com";
+		};
 		class Item17
+		{
+			className="A3_Weapons_F_Mark";
+			name="Arma 3 Marksmen - Weapons and Accessories";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item18
+		{
+			className="ace_reload";
+			name="ACE3 - Reload";
+			author="ACE-Team";
+			url="https://ace3.acemod.org/";
+		};
+		class Item19
 		{
 			className="A3_Ui_F";
 			name="Arma 3 - User Interface";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item18
+		class Item20
 		{
 			className="A3_Air_F_Beta";
 			name="Arma 3 Beta - Aircraft";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item19
+		class Item21
 		{
 			className="A3_Modules_F";
 			name="Arma 3 Alpha - Scripted Modules";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item20
+		class Item22
 		{
 			className="ace_spectator";
 			name="ACE3 - Spectator";
@@ -215,8 +232,10 @@ class AddonsMetaData
 };
 dlcs[]=
 {
-	"Mark",
-	"ws"
+	"ws",
+	"Kart",
+	"VN",
+	"Mark"
 };
 randomSeed=1951784;
 class ScenarioData
@@ -324,12 +343,30 @@ class Mission
 								isBackpack=0;
 								class MagazineCargo
 								{
-									items=1;
+									items=4;
 									class Item0
 									{
 										name="30Rnd_65x39_caseless_mag";
 										count=2;
 										ammoLeft=30;
+									};
+									class Item1
+									{
+										name="30Rnd_65x39_caseless_khaki_mag";
+										count=1;
+										ammoLeft=30;
+									};
+									class Item2
+									{
+										name="ACE_M14";
+										count=1;
+										ammoLeft=1;
+									};
+									class Item3
+									{
+										name="Chemlight_blue";
+										count=1;
+										ammoLeft=1;
 									};
 								};
 								class ItemCargo
@@ -395,52 +432,16 @@ class Mission
 							};
 							class backpack
 							{
-								typeName="B_Kitbag_mcamo";
+								typeName="B_Kitbag_cbr";
 								isBackpack=1;
 								class MagazineCargo
 								{
-									items=3;
+									items=1;
 									class Item0
 									{
-										name="100Rnd_65x39_caseless_mag";
-										count=2;
+										name="100Rnd_65x39_caseless_black_mag_tracer";
+										count=1;
 										ammoLeft=100;
-									};
-									class Item1
-									{
-										name="100Rnd_65x39_caseless_mag_Tracer";
-										count=2;
-										ammoLeft=100;
-									};
-									class Item2
-									{
-										name="130Rnd_338_Mag";
-										count=2;
-										ammoLeft=130;
-									};
-								};
-								class ItemCargo
-								{
-									items=4;
-									class Item0
-									{
-										name="optic_tws_mg";
-										count=1;
-									};
-									class Item1
-									{
-										name="bipod_01_F_snd";
-										count=1;
-									};
-									class Item2
-									{
-										name="muzzle_snds_338_sand";
-										count=1;
-									};
-									class Item3
-									{
-										name="muzzle_snds_H";
-										count=1;
 									};
 								};
 							};
@@ -684,6 +685,188 @@ class Mission
 					flags=7;
 					class Attributes
 					{
+						description="NEW TEST";
+						isPlayable=1;
+						class Inventory
+						{
+							class primaryWeapon
+							{
+								name="arifle_MX_ACO_pointer_F";
+								optics="optic_Aco";
+								flashlight="acc_pointer_IR";
+								firemode="arifle_MX_ACO_pointer_F:Single";
+								class primaryMuzzleMag
+								{
+									name="30Rnd_65x39_caseless_mag";
+									ammoLeft=30;
+								};
+							};
+							class handgun
+							{
+								name="hgun_P07_F";
+								class primaryMuzzleMag
+								{
+									name="16Rnd_9x21_Mag";
+									ammoLeft=17;
+								};
+							};
+							class binocular
+							{
+								name="Rangefinder";
+							};
+							class uniform
+							{
+								typeName="U_C_Driver_4";
+								isBackpack=0;
+								class MagazineCargo
+								{
+									items=1;
+									class Item0
+									{
+										name="30Rnd_65x39_caseless_mag";
+										count=2;
+										ammoLeft=30;
+									};
+								};
+								class ItemCargo
+								{
+									items=2;
+									class Item0
+									{
+										name="FirstAidKit";
+										count=1;
+									};
+									class Item1
+									{
+										name="vn_o_item_firstaidkit";
+										count=58;
+									};
+								};
+							};
+							class vest
+							{
+								typeName="V_Rangemaster_belt";
+								isBackpack=0;
+								class MagazineCargo
+								{
+									items=7;
+									class Item0
+									{
+										name="30Rnd_65x39_caseless_mag";
+										count=5;
+										ammoLeft=30;
+									};
+									class Item1
+									{
+										name="16Rnd_9x21_Mag";
+										count=2;
+										ammoLeft=17;
+									};
+									class Item2
+									{
+										name="HandGrenade";
+										count=2;
+										ammoLeft=1;
+									};
+									class Item3
+									{
+										name="B_IR_Grenade";
+										count=2;
+										ammoLeft=1;
+									};
+									class Item4
+									{
+										name="SmokeShell";
+										count=1;
+										ammoLeft=1;
+									};
+									class Item5
+									{
+										name="SmokeShellGreen";
+										count=1;
+										ammoLeft=1;
+									};
+									class Item6
+									{
+										name="Chemlight_green";
+										count=2;
+										ammoLeft=1;
+									};
+								};
+								class ItemCargo
+								{
+									items=1;
+									class Item0
+									{
+										name="vn_o_item_firstaidkit";
+										count=3;
+									};
+								};
+							};
+							class backpack
+							{
+								typeName="B_Kitbag_mcamo";
+								isBackpack=1;
+								class MagazineCargo
+								{
+									items=3;
+									class Item0
+									{
+										name="100Rnd_65x39_caseless_mag";
+										count=2;
+										ammoLeft=100;
+									};
+									class Item1
+									{
+										name="100Rnd_65x39_caseless_mag_Tracer";
+										count=2;
+										ammoLeft=100;
+									};
+									class Item2
+									{
+										name="130Rnd_338_Mag";
+										count=2;
+										ammoLeft=130;
+									};
+								};
+								class ItemCargo
+								{
+									items=5;
+									class Item0
+									{
+										name="optic_tws_mg";
+										count=1;
+									};
+									class Item1
+									{
+										name="bipod_01_F_snd";
+										count=1;
+									};
+									class Item2
+									{
+										name="muzzle_snds_338_sand";
+										count=1;
+									};
+									class Item3
+									{
+										name="muzzle_snds_H";
+										count=1;
+									};
+									class Item4
+									{
+										name="vn_o_item_firstaidkit";
+										count=24;
+									};
+								};
+							};
+							map="ItemMap";
+							compass="ItemCompass";
+							watch="ItemWatch";
+							radio="ItemRadio";
+							goggles="G_Tactical_Clear";
+							hmd="NVGoggles";
+							headgear="H_HelmetB_light";
+						};
 					};
 					id=35;
 					type="B_soldier_AAR_F";
@@ -724,7 +907,7 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="B_female_bun_03";
+									value="";
 								};
 							};
 						};
