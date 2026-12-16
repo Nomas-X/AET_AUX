@@ -3,25 +3,37 @@
 workshop = [
     "450814997",  # CBA_A3's Workshop ID
     "463939057",  # ACE3
-	"1508091616", # Metis Marker
-	"894678801",  # TFAR BETA
-	"1673595418", # User Input Menus
+    "1508091616", # Metis Marker
+    "894678801",  # TFAR BETA
+    "1673595418", # User Input Menus
     "3499977893", # Advanced Developer Tools
     "1779063631", # ZEN
-	"623475643",  # 3den Enhanced
+    "623475643",  # 3den Enhanced
 ]
 
 dlc = []
 optionals = []
 
-parameters = [
-    "-noPause",
-    "-noPauseAudio",
-	"-debug",
-	"-showScriptErrors",
-]
+parameters = ["-noPause", "-noPauseAudio", "-debug", "-showScriptErrors"]
 
 [Altis]
 extends = "default"
-dlc = ["ws","rf", "vn"]
+dlc = ["ws", "rf", "vn"]
+mission = "testMissionRF.Altis"
+
+[NIArms]
+extends = "default"
+dlc = ["ws", "rf"]
+workshop = [
+    "2595680138", # NIArms All In One (V14 Onwards)
+    "1400566170", # NIArms All in One - ACE Compatibility
+]
+mission = "testMissionRF.Altis"
+
+[M72]
+extends = "default"
+dlc = ["ws", "rf"]
+workshop = [
+    "3510375032", # JCA - M72A7 (standalone)
+]
 mission = "testMissionRF.Altis"
