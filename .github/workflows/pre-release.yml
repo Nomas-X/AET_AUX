@@ -10,7 +10,7 @@ permissions:
 jobs:
   pre-release-addon:
     if: ${{ github.event.release.prerelease }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Set VERSION env
         run: echo VERSION=${GITHUB_REF#refs/tags/} >> $GITHUB_ENV
