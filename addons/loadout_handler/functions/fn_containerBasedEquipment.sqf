@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 
 /*
 Authors:
@@ -31,7 +31,7 @@ params [
 	{GVAR(orderOfFunctions) == 1 || _this#1},
 	{
 		params ["_unit", "_ignoreOrderOfFunctions"];
-		{
+		{		
 			private _isExcludedVariableName = format [QGVAR(exclude%1Equipment), _x];
 			private _loadoutArray = call compile format[QSET(%1Inventory), toLower(_x)];
 			private _unitContainer = call compile format ["%1Container _unit", toLower(_x)];
@@ -47,7 +47,7 @@ params [
 			};
 
 			[_unit, _unitContainer, _x, _loadoutArray] call FUNC(addItems);
-			diag_log format ["%1 has triggered the container based for: %2", getPlayerUID player, _x];
+			diag_log format ["%1 has triggered the container based for: %2 | %3", getPlayerUID player, _x, _loadoutArray];
 			
 		} forEach ["Uniform", "Vest", "Backpack"];
 

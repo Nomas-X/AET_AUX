@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 
 /*
 Authors:
@@ -29,8 +29,12 @@ Example:
 		player,
 		uniformContainer player,
 		"Uniform",
-		[["ACE_EarPlugs", 1], ["ACE_elasticBandage", 10], ["HandGrenade", 3]]
-	] call AET_loadout_handler_addItems;
+		"[
+			[""ACE_EarPlugs"", 1],
+			[""ACE_elasticBandage"", 10],
+			[""HandGrenade"", 3]
+		]"
+	] call AET_loadout_handler_fnc_addItems;
 */
 
 params [
@@ -47,6 +51,7 @@ private _containerItemsArray = parseSimpleArray _loadoutArray;
 	if (_mass == 0) then { _mass = getNumber (configFile >> "CfgMagazines" >> (_x#0) >> "mass") };
 	_x set [2, _mass max 0.1];
 } forEach _containerItemsArray;
+diag_log format ["%1 %2 Loadout handler addItems function first mark: %3", getPlayerUID player, _containerType, _containerItemsArray];
 
 // Compute required mass
 private _totalMass = 0;
@@ -56,6 +61,7 @@ private _itemsToAdd = [];
 	_totalMass = _totalMass + _quantity * _itemMass;
 	for "_i" from 1 to _quantity do { _itemsToAdd pushBack _classname };
 } forEach _containerItemsArray;
+diag_log format ["%1 %2 Loadout handler addItems function second mark: %3", getPlayerUID player, _containerType, _itemsToAdd];
 
 // Check load capacity
 private _currentMaxLimit = maxLoad _unitContainer;
@@ -64,23 +70,16 @@ private _neededMaxLimit = _currentLoad + _totalMass;
 
 // Request bigger container if needed
 if (_neededMaxLimit > _currentMaxLimit) then {
-	[QGVAR(EH_setMaxLoad), [_unitContainer, _neededMaxLimit]] call CBA_fnc_serverEvent;
+	[_unitContainer, _neededMaxLimit] remoteExec ["setMaxLoad"];
 };
 
 // Function to add items to the container
 private _addItemsFunc = {
 	params ["_unitContainer", "_items"];
 	diag_log format ["%1 Loadout handler the items that will be added are: %2", getPlayerUID player, _items];
-	[_unitContainer, _items] spawn
 	{
-		params ["_unitContainer", "_items"];
-		{
-			// [_unitContainer, _x] call CBA_fnc_addItemCargo;
-			_unitContainer addItemCargoGlobal [_x, 1];
-			diag_log format ["%1 Loadout handler added item [ %2 ]", getPlayerUID player, _x];
-		} forEach _items;
-		sleep 0.1;
-	};
+		_unitContainer addItemCargoGlobal [_x, 1];
+	} forEach _items;
 };
 
 // If container size change is needed, wait until it updates before adding items
@@ -88,7 +87,7 @@ if (_neededMaxLimit > _currentMaxLimit) then {
 	[{
 		maxLoad (_this#0) == (_this#3)
 	}, {
-		params ["_unit", "_unitContainer", "_containerCommand", "_itemsToAdd", "_addItemsFunc", "_neededMaxLimit"];
+		params ["_unitContainer", "_itemsToAdd", "_addItemsFunc", "_neededMaxLimit"];
 		[_this#0, _this#1] call _this#2;
 	}, [_unitContainer, _itemsToAdd, _addItemsFunc, _neededMaxLimit], 10] call CBA_fnc_waitUntilAndExecute;
 } else {

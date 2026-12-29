@@ -1,4 +1,4 @@
-#include "../../script_component.hpp"
+#include "..\..\script_component.hpp"
 /*
 Author: Zorn
 will itterate over the GVAR ARRAY's first item and use the moveInto Function.

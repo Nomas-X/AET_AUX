@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 
 /*
 Authors:
@@ -59,12 +59,12 @@ private _triggersArray = 8 allObjects 7;
 
 
 	// Creates the trigger point marker and sets its settings
-	private _pointMarker = [Q(PREFIX),"trigger","Point",_forEachIndex + 1] joinString "_";
+	private _pointMarker = [Q(PREFIX),"Trigger","Point",_forEachIndex + 1] joinString "_";
 	createMarkerLocal [_pointMarker, _triggerPosition];
 	_pointMarker setMarkerColorLocal "ColorBlack";
 	_pointMarker setMarkerTypeLocal "mil_dot";
 
-	if (_triggerText == "") then { _triggerText = ["Trigger",_tag,_forEachIndex + 1] joinString "_" };
+	if (_triggerText == "") then { _triggerText = ["Trigger",_forEachIndex + 1] joinString "_" };
 	_pointMarker setMarkerTextLocal _triggerText;
 
 	GVAR(triggerMarkers) pushBack _areaMarker;
